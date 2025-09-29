@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+/* Nền hồng gradient cho navbar */
+.custom-navbar {
+  background: linear-gradient(90deg, #ff69b4, #ff85c1, #ffaad5);
+  color: white;
+}
+
+/* Chữ trắng cho tất cả các link trong navbar */
+.custom-navbar .nav-link,
+.custom-navbar .navbar-brand,
+.custom-navbar .dropdown-item {
+  color: white !important;
+}
+
+/* Hover màu trắng đậm hơn */
+.custom-navbar .nav-link:hover,
+.custom-navbar .dropdown-item:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Nút tìm kiếm viền trắng */
+.custom-navbar .btn-outline-success {
+  border-color: white;
+  color: white;
+}
+
+.custom-navbar .btn-outline-success:hover {
+  background-color: white;
+  color: #ff69b4;
+}
+/* Nền hồng đậm cho dropdown */
+.custom-navbar .dropdown-menu {
+  background-color: #ff69b4;
+}
+
+/* Chữ trắng cho các mục trong dropdown */
+.custom-navbar .dropdown-item {
+  color: white !important;
+}
+
+/* Hover: nền trắng, chữ hồng */
+.custom-navbar .dropdown-item:hover {
+  background-color: white;
+  color: #ff69b4 !important;
+}
+.order-details-wrapper {
+  background: linear-gradient(135deg, #ff69b4, #ff85c1, #ffaad5);
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.order-details-wrapper table {
+  background-color: white;
+  color: #ff1493;
+}
+
+.order-details-wrapper th {
+  background-color: #ff69b4;
+  color: white;
+}
+
+.order-details-wrapper td {
+  background-color: #fff0f5;
+}
+.profile-wrapper {
+  background: linear-gradient(135deg);
+  color:black ;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+/* Bảng đơn hàng */
+
+
+.profile-wrapper th {
+  color: white;
+}
+
+.profile-wrapper td {
+  background-color: #fff0f5;
+}
+
+/* Tab đơn hàng */
+.profile-wrapper .nav-tabs .nav-link {
+  background-color: #ffc0cb;
+  color: white;
+  border: none;
+  margin-right: 5px;
+}
+
+.profile-wrapper .nav-tabs .nav-link.active {
+  background-color: #ff69b4;
+  color: white;
+  font-weight: bold;
+}

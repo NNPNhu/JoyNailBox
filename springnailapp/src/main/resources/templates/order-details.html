@@ -1,0 +1,117 @@
+<!--<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head><title>Chi tiết đơn hàng</title>
+    <th:block th:replace="base :: bootstrap"></th:block>
+</head>
+<body>
+    <div th:replace="base :: header"></div>
+
+    <h2>Chi tiết đơn hàng</h2>
+    <p>Người mua: <span th:text="${order.userId.firstName + ' ' + order.userId.lastName}"></span></p>
+    <table class="table table-bordered align-middle text-center">
+        <thead class="table table-bordered table-striped table-hover table-danger">
+            <tr>
+                <th></th>
+                <th>Tên sản phẩm</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Tổng</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="d : ${details}">
+                <td>
+                    <img th:src="${d.productId.image}" class="img-thumbnail" style="max-width: 150px;" />
+                </td>
+                <td th:text="${d.productId.name}" class="fw-bold"></td>
+
+                <td th:text="${#numbers.formatDecimal(d.unitPrice, 0, 0)} + ' VNĐ'"></td>
+                <td th:text="${d.quantity}"></td>
+                <td th:text="${#numbers.formatDecimal(d.unitPrice * d.quantity, 0, 0)} + ' VNĐ'"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-end"><strong>Tổng cộng:</strong></td>
+                <td th:text="${#numbers.formatDecimal(order.totalAmount, 0, 0)} + ' VNĐ'"></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a th:href="@{/orders}">Quay lại danh sách</a>
+    <div th:replace="base :: footer"></div>
+
+</body>
+</html>-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Chi tiết đơn hàng</title>
+    <th:block th:replace="~{base :: bootstrap}"></th:block>
+    <style>
+        .table-pink thead {
+            background-color: #f8bbd0;
+            color: #fff;
+        }
+        .table-pink tbody tr {
+            background-color: #fff0f5;
+        }
+        .table-pink tfoot {
+            background-color: #d63384;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{base :: header}"></div>
+
+    <main class="container mt-4">
+        <h2 class="mb-4">Chi tiết đơn hàng</h2>
+
+        <div class="mb-3">
+            <p><strong>Mã đơn hàng:</strong> <span th:text="${order.id}"></span></p>
+            <p><strong>Ngày tạo:</strong> <span th:text="${#dates.format(order.createdDate, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <p><strong>Người mua:</strong> <span th:text="${order.userId.firstName + ' ' + order.userId.lastName}"></span></p>
+        </div>
+        <div class="mb-3">
+            <p><strong>Địa chỉ giao hàng:</strong> <span th:text="${order.address}"></span></p>
+            <p><strong>Trạng thái:</strong> <span th:text="${order.status}"></span></p>
+
+        </div>
+        <table class="table table-bordered table-pink align-middle text-center mb-4">
+            <thead>
+                <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Hình ảnh</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Tổng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="d : ${details}">
+                    <td th:text="${d.productId.name}" class="fw-bold"></td>
+                    <td>
+                        <img th:src="${d.productId.image}" class="img-thumbnail" style="max-width: 150px;" />
+                    </td>
+                    <td th:text="${#numbers.formatDecimal(d.unitPrice, 0, 0)} + ' VNĐ'"></td>
+                    <td th:text="${d.quantity}"></td>
+                    <td th:text="${#numbers.formatDecimal(d.unitPrice * d.quantity, 0, 0)} + ' VNĐ'"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end"><strong>Tổng cộng:</strong></td>
+                    <td th:text="${#numbers.formatDecimal(order.totalAmount, 0, 0)} + ' VNĐ'"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="text-end">
+            <a th:href="@{/orders}" class="btn btn-secondary">Quay lại danh sách</a>
+        </div>
+    </main>
+
+    <div th:replace="~{base :: footer}"></div>
+</body>
+</html>

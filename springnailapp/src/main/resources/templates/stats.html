@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Thống Kê Doanh Thu</title>
+    <th:block th:replace="base :: bootstrap"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div th:replace="base :: header"></div>
+
+    <div class="container mt-4">
+        <h1 class="text-center mt-1" style="color: #e83e8c;">THỐNG KÊ DOANH THU</h1>
+
+
+        <!-- Form chọn loại thống kê -->
+        <form th:action="@{/stats/revenue}" method="post" class="mb-4">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label>Loại thống kê:</label><br>
+                    <input type="radio" name="mode" value="product" th:checked="${mode == 'product'}" /> Theo sản phẩm
+                    <input type="radio" name="mode" value="time" th:checked="${mode == 'time'}" class="ms-3" /> Theo thời gian
+                </div>
+                <div class="col-md-3">
+                    <label for="time">Thời gian:</label>
+                    <select id="time" name="time" class="form-control">
+                        <option value="MONTH" th:selected="${selectedTime == 'MONTH'}">Tháng</option>
+                        <option value="WEEK" th:selected="${selectedTime == 'WEEK'}">Tuần</option>
+                        <option value="DAY" th:selected="${selectedTime == 'DAY'}">Ngày</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="year">Năm:</label>
+                    <input type="number" id="year" name="year" class="form-control" th:value="${selectedYear}" required />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Xem thống kê</button>
+        </form>
+
+        <!-- Bảng dữ liệu -->
+        <table class="table table-bordered table-striped mt-4">
+            <thead>
+                <tr th:if="${mode == 'product'}">
+                    <th>Mã sản phẩm</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Doanh thu (VNĐ)</th>
+                </tr>
+                <tr th:if="${mode == 'time'}">
+                    <th>Thời gian</th>
+                    <th>Doanh thu (VNĐ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="row : ${stats}" th:if="${mode == 'product'}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${row[1]}"></td>
+                    <td th:text="${row[2]}"></td>
+
+                    <!--<td th:text="${#numbers.formatDecimal(row[2], 0, 'COMMA', '.', '')}"></td>-->
+                </tr>
+                <tr th:each="row : ${stats}" th:if="${mode == 'time'}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${row[1]}"></td>
+
+                    <!--<td th:text="${#numbers.formatDecimal(row[1], 0, 'COMMA', '.', '')}"></td>-->
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Biểu đồ -->
+        <div class="mt-5">
+            <canvas id="revenueChart" height="100"></canvas>
+        </div>
+
+        <!-- Script xử lý biểu đồ -->
+        <script th:inline="javascript">
+            let rawData = /*[[${stats}]]*/ [];
+            let mode = /*[[${mode}]]*/ "";
+
+            if (rawData.length > 0) {
+                let labels, revenues;
+
+                if (mode === "product") {
+                    labels = rawData.map(row => row[1]);     // Tên sản phẩm
+                    revenues = rawData.map(row => row[2]);   // Doanh thu
+                } else {
+                    labels = rawData.map(row => row[0]);     // Thời gian
+                    revenues = rawData.map(row => row[1]);   // Doanh thu
+                }
+
+                let ctx = document.getElementById("revenueChart").getContext("2d");
+                new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                                label: "Doanh thu (VNĐ)",
+                                data: revenues,
+                                backgroundColor: "rgba(75, 192, 192, 0.6)"
+                            }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function (value) {
+                                        return value.toLocaleString() + " VNĐ";
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            } else {
+                document.getElementById("revenueChart").style.display = "none";
+            }
+        </script>
+    </div>
+
+    <div th:replace="base :: footer" class="mt-5"></div>
+</body>
+</html>
