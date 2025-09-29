@@ -1,0 +1,15 @@
+
+# Maven
+**/target/
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# Environment
+.env
